@@ -6,6 +6,7 @@
 **/fish_variables
 *~
 node_modules
+shell/secrets*
 zsh/secrets
 .mypy_cache
 **/cava/shaders
