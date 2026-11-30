@@ -39,25 +39,27 @@ Scripts are fish, run with `fish`:
 
 ## Package manager dumps
 
+Commands assume the repo is at `~/.dotfiles`.
+
 ### Homebrew
 
 ```sh
-brew bundle dump --describe --force   # dump
-brew bundle                           # restore
+brew bundle dump --file=- > ~/.dotfiles/Brewfile         # dump
+brew bundle --file ~/.dotfiles/Brewfile                  # restore
 ```
 
 ### yay
 
 ```sh
-yay -Qqet > yayfile                   # dump: explicit, unrequired, names only
-yay -S --needed - < yayfile           # restore
+yay -Qqet > ~/.dotfiles/yayfile                          # dump: explicit, unrequired, names only
+yay -S --needed - < ~/.dotfiles/yayfile                  # restore
 ```
 
 ### Flatpak
 
 ```sh
-flatpak list --app --columns=origin,application > flatpakfile   # dump
-xargs -n2 flatpak install -y --noninteractive < flatpakfile     # restore
+flatpak list --app --columns=origin,application > ~/.dotfiles/flatpakfile   # dump
+xargs -n2 flatpak install -y --noninteractive < ~/.dotfiles/flatpakfile     # restore
 ```
 
 Non-flathub remotes must be added (`flatpak remote-add`) before restore.

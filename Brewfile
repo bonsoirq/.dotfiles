@@ -1,116 +1,110 @@
-tap "earthly/earthly"
-tap "homebrew/aliases"
-tap "homebrew/bundle"
-tap "homebrew/services"
-tap "koekeishiya/formulae"
+tap "asmvik/formulae", "https://github.com/asmvik/homebrew-formulae.git", trusted: true
 # Official Amazon AWS command-line interface
 brew "awscli"
-# .NET Core
-brew "dotnet"
+# Bourne-Again SHell, a UNIX command interpreter
+brew "bash"
+# Clone of cat(1) with syntax highlighting and Git integration
+brew "bat"
+# Resource monitor. C++ version and continuation of bashtop and bpytop
+brew "btop"
 # Simple, fast and user-friendly alternative to find
 brew "fd"
-# Distributed revision control system
-brew "git"
-# Tcl/Tk UI for the git revision control system
-brew "git-gui"
-# GNU Pretty Good Privacy (PGP) package
+# User-friendly command-line shell for UNIX-like operating systems
+brew "fish"
+# Command-line fuzzy finder written in Go
+brew "fzf"
+# GNU Privacy Guard (OpenPGP)
 brew "gnupg"
-# Improved top (interactive process viewer)
-brew "htop"
-# Lightweight and flexible command-line JSON processor
-brew "jq"
-# Simple terminal UI for git commands
-brew "lazygit"
-# Mac App Store command-line interface
-brew "mas"
+# Modern load testing tool, using Go and JavaScript
+brew "k6"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
-# Manage multiple Node.js versions
-brew "nvm"
+# Modern shell for the GitHub era
+brew "nushell"
+# Create, run, and share large language models (LLMs)
+brew "ollama"
+# AI coding agent, built for the terminal
+brew "opencode"
+# Cross-platform library for audio I/O
+brew "portaudio"
 # Object-relational database system
 brew "postgresql@14"
 # Python version management
 brew "pyenv"
 # Persistent key-value database, with built-in net interface
 brew "redis"
-# Search tool like grep and The Silver Searcher
-brew "ripgrep"
-# Code-search similar to ack
-brew "the_silver_searcher"
-# Terminal sharing over the Internet
-brew "tty-share"
-# Ncurses-based file manager with vi-like keybindings
-brew "vifm"
-# Vi 'workalike' with many additional features
-brew "vim"
-# UNIX shell (command interpreter)
-brew "zsh"
-# Build automation tool for the container era
-brew "earthly/earthly/earthly"
+# Organize software neatly under a single directory tree (e.g. /usr/local)
+brew "stow"
+# Internet file retriever
+brew "wget"
 # Simple hotkey-daemon for macOS.
-brew "koekeishiya/formulae/skhd"
-# A tiling window manager for macOS based on binary space partitioning.
-brew "koekeishiya/formulae/yabai"
-# GPU-accelerated terminal emulator
-cask "alacritty"
+brew "asmvik/formulae/skhd"
 # Automatic tiling window manager similar to xmonad
 cask "amethyst"
-# Desktop password and login vault
+# Command-line tools for building and debugging Android apps
+cask "android-commandlinetools"
+# Android SDK component
+cask "android-platform-tools"
+# Open source desktop password manager with encrypted vault and autofilling
 cask "bitwarden"
-# Scriptable scratchpad for developers
-cask "boop"
+# Terminal-based AI coding assistant
+cask "claude-code"
+# Server and cloud storage browser
+cask "cyberduck"
+# Browser for SQLite databases
+cask "db-browser-for-sqlite"
 # Voice and text chat software
 cask "discord"
 # App to build and share containerised applications and microservices
-cask "docker"
-# Online diagram software
-cask "drawio"
-# Client for the Dropbox cloud storage service
-cask "dropbox"
+cask "docker-desktop"
+# Excalidraw client
+cask "excalidrawz"
 # Web browser
 cask "firefox"
-# Screenshot software
-cask "flameshot"
 # Web browser
 cask "google-chrome"
-# End-to-end encryption software
-cask "keybase"
+# GPU-based terminal emulator
+cask "kitty"
+# Free cross-platform office suite, fresh version
+cask "libreoffice"
+# Open-source cross-platform alternative to AirDrop
+cask "localsend"
 # Clipboard manager
 cask "maccy"
-# Knowledge base that works on top of a local folder of plain text Markdown files
-cask "obsidian"
+# Open-source software for live streaming and screen recording
+cask "obs"
 # Browse, manage, inspect containers and images
 cask "podman-desktop"
-# Collaboration platform for API development
-cask "postman"
 # Team communication and collaboration software
 cask "slack"
 # Music streaming service
 cask "spotify"
-# Video game digital distribution service
-cask "steam"
 # Native GUI tool for relational databases
 cask "tableplus"
 # Customizable email client
 cask "thunderbird"
-# Open-source code editor
-cask "visual-studio-code"
-# Multimedia player
-cask "vlc"
+# Hierarchical note taking application
+cask "trilium-notes"
+# Google Chromium, sans integration with Google
+cask "ungoogled-chromium"
+# AI image upscaler
+cask "upscayl"
+# Binary releases of VS Code without MS branding/telemetry/licensing
+cask "vscodium"
+# Screenshot tool
+cask "xnapper"
 # Video communication and virtual meeting platform
 cask "zoom"
-mas "Commander One", id: 1035236694
-mas "HazeOver", id: 430798174
-mas "Keynote", id: 409183694
-mas "Numbers", id: 409203825
-mas "Pages", id: 409201541
-mas "Pandan", id: 1569600264
-mas "Redis Insight", id: 6446987963
-mas "WireGuard", id: 1451685025
-vscode "asvetliakov.vscode-neovim"
 vscode "dbaeumer.vscode-eslint"
 vscode "eamodio.gitlens"
 vscode "esbenp.prettier-vscode"
 vscode "github.vscode-pull-request-github"
-vscode "ms-azuretools.vscode-docker"
+vscode "mads-hartmann.bash-ide-vscode"
+vscode "mermaidchart.vscode-mermaid-chart"
+vscode "mikestead.dotenv"
+vscode "ms-python.debugpy"
+vscode "ms-python.mypy-type-checker"
+vscode "ms-python.python"
 vscode "pflannery.vscode-versionlens"
+vscode "styled-components.vscode-styled-components"
+vscode "yoavbls.pretty-ts-errors"
