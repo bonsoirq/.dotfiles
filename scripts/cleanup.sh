@@ -7,7 +7,9 @@ apply=${1:-}
 
 remove() {
 	echo "remove: $1"
-	if [ "$apply" = --apply ]; then rm -rf "$1"; fi
+	if [ "$apply" = --apply ]; then
+		rm -rf "$1" 2>/dev/null || echo "  failed (root-owned files?): sudo rm -rf '$1'"
+	fi
 }
 
 # Dangling symlinks pointing into a package that no longer exists.
