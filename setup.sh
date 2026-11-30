@@ -11,12 +11,9 @@ cd "$(dirname "$0")"
 # Directories referenced by packages/vim/.vimrc.
 mkdir -p .vim/files/{backup,swap,undo}
 
-cd packages
-echo "Setting stow directory to $PWD"
-
-stow -t ~ {cava,fish,bash,git,zsh,vim,kitty,mise}
+stow -R -d packages -t ~ cava fish bash git zsh vim kitty mise
 
 case "$(uname)" in
-Linux) stow -t ~ opencode-sandbox hyprland ;;
-Darwin) stow -t ~ skhd ;;
+Linux) stow -R -d packages -t ~ opencode-sandbox hyprland ;;
+Darwin) stow -R -d packages -t ~ skhd ;;
 esac
