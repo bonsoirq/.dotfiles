@@ -3,13 +3,13 @@
 # Requires bash, zsh, fish, mise. Fish cases need -i or config.fish is skipped.
 # Usage: fish scripts/test.shell.sh ; exit code nonzero on any failure.
 
-set -l failures 0
+set -g failures 0
 
 function assert_contains --argument-names label pattern output
     if echo $output | grep -q $pattern
         echo "PASS: $label"
     else
-        set failures (math $failures + 1)
+        set -g failures (math $failures + 1)
         echo "FAIL: $label — pattern '$pattern' not found in: $output"
     end
 end
@@ -35,7 +35,7 @@ for shell in bash zsh fish
     probe $shell reload >/dev/null 2>&1
     and echo "PASS: $shell reload"
     or begin
-        set failures (math $failures + 1)
+        set -g failures (math $failures + 1)
         echo "FAIL: $shell reload"
     end
 end
@@ -47,7 +47,7 @@ set -l usr_i (printf '%s\n' $path_out | grep -n '^/usr/bin$' | cut -d: -f1 | hea
 if test -n "$local_i" -a -n "$usr_i" -a "$local_i" -lt "$usr_i"
     echo 'PASS: PATH precedence'
 else
-    set failures (math $failures + 1)
+    set -g failures (math $failures + 1)
     echo "FAIL: PATH precedence — local=$local_i usr=$usr_i out=$path_out"
 end
 
