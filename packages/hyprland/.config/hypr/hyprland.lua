@@ -20,11 +20,13 @@ hl.monitor({
     mode     = "preferred",
     position = "auto",
     scale    = "auto",
+    cm       = "srgb",
+    bitdepth = 8,
 })
-hl.monitor({
-    output   = "eDP-1",
-    disabled  = true,
-})
+-- hl.monitor({
+--     output   = "eDP-1",
+--     disabled  = true,
+-- })
 
 
 ---------------------
@@ -49,6 +51,7 @@ local menu        = ipc .. "panel-toggle launcher"
 --
 hl.on("hyprland.start", function () 
   hl.exec_cmd("noctalia")
+  hl.exec_cmd("/usr/lib/pam_kwallet_init")
 end)
 
 
@@ -93,28 +96,30 @@ hl.config({ cursor = { no_hardware_cursors = 0 }})
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
     general = {
-    gaps_in = 8,
-    gaps_out = 12,
-  },
-
-  decoration = {
-    rounding = 16,
-    rounding_power = 2,
-
-    shadow = {
-      enabled = true,
-      range = 4,
-      render_power = 3,
-      color = 0xee1a1a1a,
+        gaps_in = 8,
+        gaps_out = 12,
     },
-
-    blur = {
-      enabled = true,
-      size = 3,
-      passes = 2,
-      vibrancy = 0.1696,
+    render = {
+        cm_auto_hdr = false,
     },
-  },
+    decoration = {
+        rounding = 16,
+        rounding_power = 2,
+
+        shadow = {
+        enabled = true,
+        range = 4,
+        render_power = 3,
+        color = 0xee1a1a1a,
+        },
+
+        blur = {
+        enabled = true,
+        size = 3,
+        passes = 2,
+        vibrancy = 0.1696,
+        },
+    },
     animations = {
         enabled = true,
     },
@@ -199,7 +204,7 @@ hl.config({
 
 hl.config({
     misc = {
-        force_default_wallpaper = -1,    -- Set to 0 or 1 to disable the anime mascot wallpapers
+        force_default_wallpaper = 0,    -- Set to 0 or 1 to disable the anime mascot wallpapers
         disable_hyprland_logo   = false, -- If true disables the random hyprland logo / anime girl background. :(
     },
 })
@@ -249,15 +254,16 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + return", hl.dsp.exec_cmd(terminal))
-local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
+local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + Q", hl.dsp.window.kill())
+hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.kill())
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
+hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(ipc .. "screenshot-region"))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
