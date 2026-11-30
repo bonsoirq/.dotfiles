@@ -12,7 +12,7 @@ Personal Linux/macOS dotfiles managed with GNU stow. No build/test/lint CI — v
 
 ## Commands
 
-- Deploy symlinks: `./setup.sh` (requires `stow`; also creates `.vim/files/{backup,info,swap}`). README says `setup.bash` — the file is actually `setup.sh`.
+- Deploy symlinks: `./setup.sh` (requires `stow`; also creates `.vim/files/{backup,info,swap}`).
 - Format: scripts in `scripts/` are fish scripts (`#!/usr/bin/env fish`), run them with fish, not bash:
   - `scripts/format.lua.sh` — stylua over all Lua files repo-wide (uses `fd`)
   - `scripts/format.bash.sh` — shfmt over `*.bash`
