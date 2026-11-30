@@ -1,24 +1,22 @@
 #!/usr/bin/env bash
+set -eu
 
-# Check if stow is installed
-if [ ! -e $(command -v stow) ]; then
+command -v stow >/dev/null || {
 	echo 'stow command not found, install it first'
 	exit 1
-fi
+}
 
-# Populate vim config directory with necessary directories.
-mkdir -p ~/.dotfiles/.vim/files/{backup,info,swap}
+cd "$(dirname "$0")"
 
-cd ~/.dotfiles/packages
+# Directories referenced by packages/vim/.vimrc.
+mkdir -p .vim/files/{backup,swap,undo}
+
+cd packages
 echo "Setting stow directory to $PWD"
 
-# Link rc files
 stow -t ~ {alacritty,cava,fish,neovim,bash,git,zsh,vim,kitty,mise}
 
-if [ $(uname) = 'Linux' ]; then
-	stow -t ~ {opencode-sandbox,hyprland}
-fi
-
-if [ $(uname) = 'Darwin' ]; then
-	stow -t ~ skhd
-fi
+case "$(uname)" in
+Linux) stow -t ~ opencode-sandbox hyprland ;;
+Darwin) stow -t ~ skhd ;;
+esac
