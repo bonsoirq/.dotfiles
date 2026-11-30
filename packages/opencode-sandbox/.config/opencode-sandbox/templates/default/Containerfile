@@ -1,13 +1,22 @@
-FROM ghcr.io/anomalyco/opencode:2.2.5@sha256:1690aad69864d2f6714772d1e040918feebc6df5286d2bd7e181fbb35d12d4a9
+ARG OPENCODE_IMAGE=ghcr.io/anomalyco/opencode:2.4.3@sha256:e16d98088cf804b7a8f363458b668e9a2c9b9f2a5916750e92fe597b5fda8c01
 
-RUN apk add --no-cache \
-    git \
-    bash \
-    nodejs \
-    npm \
-    python3 \
-    make \
-    g++
+# Chisle is built into /opt/chisle and linked into the config dir at start,
+# because /home/opencode is a host bind mount.
+FROM ${OPENCODE_IMAGE} AS chisle
+RUN apk add --no-cache nodejs npm
+ENV OPENCODE_CONFIG_DIR=/opt/chisle
+RUN npx --yes chisle@3.14.2 --only opencode
+
+FROM ${OPENCODE_IMAGE}
+
+RUN apk add --no-cache git bash
+
+# Per-project toolchain, uncomment as needed:
+# RUN apk add --no-cache nodejs npm
+# RUN apk add --no-cache python3
+# RUN apk add --no-cache make g++
+
+COPY --from=chisle /opt/chisle /opt/chisle
 
 RUN addgroup -g 1000 opencode && \
     adduser -D -u 1000 -G opencode \
@@ -19,4 +28,5 @@ USER 1000:1000
 
 WORKDIR /workspace
 
-ENTRYPOINT ["opencode"]
+# Link chisle skills/plugin on every start; AGENTS.md only if none exists yet.
+ENTRYPOINT ["/bin/sh", "-c", "c=$HOME/.config/opencode && mkdir -p $c/skills $c/plugins && ln -sfn /opt/chisle/skills/* $c/skills/ && ln -sfn /opt/chisle/plugins/chisle $c/plugins/ && { [ -e $c/AGENTS.md ] || ln -s /opt/chisle/AGENTS.md $c/AGENTS.md; } && exec opencode \"$@\"", "opencode"]
