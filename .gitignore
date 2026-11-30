@@ -1,14 +1,8 @@
-.config/cava/shaders/
-.venv
 .vim
-.vscode
 **/fish_variables
 *~
-node_modules
 shell/secrets*
-zsh/secrets
-.mypy_cache
 **/cava/shaders
 **/opencode-sandbox/secrets
-**/mise
+**/bin/mise
 *.bak
