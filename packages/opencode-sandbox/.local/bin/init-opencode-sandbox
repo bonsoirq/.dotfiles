@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+PROJECT_DIR="$(realpath "${1:-$PWD}")"
+TEMPLATE="$HOME/.config/opencode-sandbox/templates/default"
+
+TARGET="$PROJECT_DIR/.opencode-sandbox"
+
+if [[ -e "$TARGET" ]]; then
+    echo "Sandbox already exists: $TARGET"
+    exit 1
+fi
+
+mkdir -p "$TARGET"
+
+cp "$TEMPLATE/Containerfile" "$TARGET/Containerfile"
+
+PROJECT_ID=$(printf '%s' "$PROJECT_DIR" | sha256sum | cut -c1-12)
+
+SECRETS_DIR="$HOME/.config/opencode-sandbox/secrets"
+
+mkdir -p "$SECRETS_DIR"
+chmod 700 "$SECRETS_DIR"
+
+if [[ ! -f "$SECRETS_DIR/$PROJECT_ID.env" ]]; then
+    touch "$SECRETS_DIR/$PROJECT_ID.env"
+    chmod 600 "$SECRETS_DIR/$PROJECT_ID.env"
+fi
+
+echo "OpenCode sandbox initialized in $PROJECT_DIR"
+echo "Edit $TARGET/Containerfile to customize it."

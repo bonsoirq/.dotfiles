@@ -1,0 +1,20 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "share": "disabled",
+  "provider": {
+    "frontiere": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Frontière AI",
+      "options": {
+        "baseURL": "https://getfrontiereai.eu/api/v1",
+        "apiKey": "{env:FRONTIERE_API_KEY}"
+      },
+      "models": {
+        "glm-5.3": { "name": "GLM 5.3", "limit": { "context": 256000, "output": 32000 } },
+        "qwen3.6-35b": { "name": "Qwen 3.6 35B", "limit": { "context": 262144, "output": 16384 } }
+      }
+    }
+  },
+  "model": "frontiere/glm-5.3",
+  "small_model": "frontiere/qwen3.6-35b"
+}

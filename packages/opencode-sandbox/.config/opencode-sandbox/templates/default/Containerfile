@@ -1,0 +1,24 @@
+FROM ghcr.io/anomalyco/opencode:2.2.5
+
+RUN apk add --no-cache \
+    git \
+    bash \
+    nodejs \
+    npm \
+    python3 \
+    make \
+    g++
+
+RUN addgroup -g 1000 opencode && \
+    adduser -D -u 1000 -G opencode \
+      -h /home/opencode opencode && \
+    mkdir -p /home/opencode && \
+    chown -R opencode:opencode /home/opencode
+
+ENV HOME=/home/opencode
+
+USER 1000:1000
+
+WORKDIR /workspace
+
+ENTRYPOINT ["opencode"]

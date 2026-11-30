@@ -9,3 +9,6 @@ node_modules
 zsh/secrets
 .mypy_cache
 **/cava/shaders
+**/opencode-sandbox/secrets
+**/.local/bin/mise
+*.bak
