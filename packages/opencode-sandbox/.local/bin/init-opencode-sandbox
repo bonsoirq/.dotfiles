@@ -22,10 +22,12 @@ SECRETS_DIR="$HOME/.config/opencode-sandbox/secrets"
 mkdir -p "$SECRETS_DIR"
 chmod 700 "$SECRETS_DIR"
 
-if [[ ! -f "$SECRETS_DIR/$PROJECT_ID.env" ]]; then
-	touch "$SECRETS_DIR/$PROJECT_ID.env"
-	chmod 600 "$SECRETS_DIR/$PROJECT_ID.env"
+if [[ ! -f "$SECRETS_DIR/shared.env" ]]; then
+	touch "$SECRETS_DIR/shared.env"
+	chmod 600 "$SECRETS_DIR/shared.env"
 fi
 
 echo "OpenCode sandbox initialized in $PROJECT_DIR"
 echo "Edit $TARGET/Containerfile to customize it."
+echo "Shared secrets: $SECRETS_DIR/shared.env"
+echo "Per-project overrides (optional): $SECRETS_DIR/$PROJECT_ID.env"

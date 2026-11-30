@@ -8,7 +8,7 @@ Personal Linux/macOS dotfiles managed with GNU stow. No build/test/lint CI — v
 - `shell/` — shared shell config sourced by the shell rc files in `packages/`.
 - `scripts/` — `format.sh`, `cleanup.sh` (bash) and `test-shells.fish` (fish).
 - `Brewfile`, `yayfile`, `flatpakfile` — package manager dumps; regen commands in `README.md`.
-- opencode-sandbox secrets (`**/opencode-sandbox/secrets`) are gitignored — never commit real values.
+- opencode-sandbox secrets (`**/opencode-sandbox/secrets`: `shared.env` for all projects + optional `<project-id>.env` overrides) are gitignored — never commit real values.
 
 ## Commands
 

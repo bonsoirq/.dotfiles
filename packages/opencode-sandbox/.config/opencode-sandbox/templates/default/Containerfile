@@ -1,4 +1,4 @@
-FROM ghcr.io/anomalyco/opencode:2.2.5
+FROM ghcr.io/anomalyco/opencode:2.2.5@sha256:1690aad69864d2f6714772d1e040918feebc6df5286d2bd7e181fbb35d12d4a9
 
 RUN apk add --no-cache \
     git \
@@ -11,9 +11,7 @@ RUN apk add --no-cache \
 
 RUN addgroup -g 1000 opencode && \
     adduser -D -u 1000 -G opencode \
-      -h /home/opencode opencode && \
-    mkdir -p /home/opencode && \
-    chown -R opencode:opencode /home/opencode
+      -h /home/opencode opencode
 
 ENV HOME=/home/opencode
 

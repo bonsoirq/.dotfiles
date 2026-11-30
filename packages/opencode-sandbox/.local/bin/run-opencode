@@ -39,28 +39,28 @@ if ! podman image exists "$IMAGE"; then
 		"$SANDBOX_DIR"
 fi
 
-# Stable project identifier
-PROJECT_ID="$(printf '%s' "$PROJECT_DIR" | sha256sum | cut -c1-12)"
-
 # Persistent OpenCode state outside the repository
 SANDBOX_HOME="$HOME/.local/share/opencode-sandbox/projects/$PROJECT_ID/home"
 
 mkdir -p "$SANDBOX_HOME"
 chmod 700 "$SANDBOX_HOME"
 
-# External secrets
-SECRETS_FILE="$HOME/.config/opencode-sandbox/secrets/$PROJECT_ID.env"
+# External secrets: shared.env for all projects, then per-project overrides.
+SECRETS_DIR="$HOME/.config/opencode-sandbox/secrets"
 
 ENV_ARGS=()
 
-if [[ -f "$SECRETS_FILE" ]]; then
-	ENV_ARGS+=(--env-file "$SECRETS_FILE")
-fi
+for f in "$SECRETS_DIR/shared.env" "$SECRETS_DIR/$PROJECT_ID.env"; do
+	if [[ -f "$f" ]]; then
+		ENV_ARGS+=(--env-file "$f")
+	fi
+done
 
-# Optional network isolation.
+# Optional network isolation. Note: none also cuts the LLM API.
+# Default pasta blocks host loopback; host services bound to 0.0.0.0 and LAN stay reachable.
 NETWORK_ARGS=()
 if [[ "${OPENCODE_NETWORK:-}" == "none" ]]; then
-	NETWORK_ARGS+=(--network=none)
+	NETWORK_ARGS=(--network=none)
 fi
 
 PORT_ARGS=()
@@ -81,6 +81,18 @@ if [[ -f "$HOME/.gitconfig" ]]; then
 	)
 fi
 
+# Read-only overlays: files the host executes or trusts must not be writable
+# from inside (git hooks/config, the sandbox spec itself).
+RO_ARGS=(--volume "$SANDBOX_DIR:/workspace/.opencode-sandbox:ro")
+
+if [[ -d "$PROJECT_DIR/.git" ]]; then
+	mkdir -p "$PROJECT_DIR/.git/hooks"
+	RO_ARGS+=(
+		--volume "$PROJECT_DIR/.git/hooks:/workspace/.git/hooks:ro"
+		--volume "$PROJECT_DIR/.git/config:/workspace/.git/config:ro"
+	)
+fi
+
 echo "Starting OpenCode sandbox"
 echo "Project: $PROJECT_DIR"
 echo "Project ID: $PROJECT_ID"
@@ -93,6 +105,8 @@ exec podman run --rm -it \
 	--cap-drop=ALL \
 	--security-opt=no-new-privileges \
 	--pids-limit=512 \
+	--memory="${OPENCODE_MEMORY:-8g}" \
+	--init \
 	--read-only \
 	--tmpfs /tmp:rw,nosuid,nodev,size=1g \
 	"${NETWORK_ARGS[@]}" \
@@ -102,6 +116,7 @@ exec podman run --rm -it \
 	--env HOME=/home/opencode \
 	--env TERM="${TERM:-xterm-256color}" \
 	--volume "$PROJECT_DIR:/workspace:rw" \
+	"${RO_ARGS[@]}" \
 	--volume "$SANDBOX_HOME:/home/opencode:rw" \
 	--workdir /workspace \
 	"$IMAGE" "$@"
