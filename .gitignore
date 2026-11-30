@@ -10,4 +10,5 @@ zsh/secrets
 .mypy_cache
 **/cava/shaders
 **/opencode-sandbox/secrets
+**/mise
 *.bak
