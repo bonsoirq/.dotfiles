@@ -4,10 +4,9 @@ Personal Linux/macOS config, symlinked into `~` with [GNU Stow](https://www.gnu.
 
 ## Layout
 
-- `packages/` — one stow package per tool (fish, neovim, kitty, hyprland, ...)
+- `packages/` — one stow package per tool (fish, kitty, hyprland, ...)
 - `shell/` — shared config sourced by bash/zsh/fish rc files
-- `scripts/` — formatting and test scripts (fish)
-- `src/` — Python helpers (run via `poetry run`)
+- `scripts/` — formatting (sh) and test (fish) scripts
 - `Brewfile`, `yayfile`, `flatpakfile` — package manager dumps
 
 ## Setup
@@ -21,21 +20,17 @@ Requires `stow`.
 Stows common packages, plus `hyprland`/`opencode-sandbox` on Linux and `skhd` on macOS.
 New tool: add `packages/<tool>/` and list it in `setup.sh`.
 
-Secrets files (`zsh/secrets`, `opencode-sandbox/secrets`) are gitignored — create them locally.
+Secrets files (`shell/secrets.bash`, `~/.config/opencode-sandbox/secrets`) are gitignored — create them locally.
 
 ## Dev dependencies
 
-[mise](https://mise.jdx.dev) installs python, poetry, shfmt (`mise install`), then `poetry install`.
-Install [StyLua](https://github.com/JohnnyMorganz/StyLua) manually.
+[mise](https://mise.jdx.dev) installs shfmt and StyLua: `mise install`.
 
 ## Formatting & tests
 
-Scripts are fish, run with `fish`:
-
-- `scripts/format.lua.sh` — StyLua, all Lua
-- `scripts/format.bash.sh` — shfmt, `*.bash`
-- `scripts/format.python.sh` — black, isort, flake8, mypy on `src/`
-- `scripts/test.shell.sh` — cross-shell env/alias/PATH checks
+- `scripts/format.sh` — shfmt (sh/bash/zsh) + StyLua (Lua), POSIX sh
+- `scripts/cleanup.sh [--apply]` — remove dangling symlinks of dropped packages + obsolete files (dry run by default); run after pulling a package removal
+- `fish scripts/test.shell.fish` — cross-shell env/alias/PATH checks (needs bash, zsh, fish, mise)
 
 ## Package manager dumps
 
