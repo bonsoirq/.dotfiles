@@ -15,18 +15,35 @@
 ------------------
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
-hl.monitor({
-    output   = "HDMI-A-1",
+local hostnameFile = io.open("/etc/hostname")
+local hostname = hostnameFile and hostnameFile:read("l") or ""
+if hostnameFile then
+    hostnameFile:close()
+end
+
+local monitors = {
+    atlas = {
+        output   = "HDMI-A-1",
+        mode     = "preferred",
+        position = "auto",
+        scale    = "auto",
+        cm       = "srgb",
+        bitdepth = 8,
+    },
+    theseus = {
+        output   = "eDP-1",
+        mode     = "preferred",
+        position = "auto",
+        scale    = "auto",
+    },
+}
+
+hl.monitor(monitors[hostname] or {
+    output   = "",
     mode     = "preferred",
     position = "auto",
     scale    = "auto",
-    cm       = "srgb",
-    bitdepth = 8,
 })
--- hl.monitor({
---     output   = "eDP-1",
---     disabled  = true,
--- })
 
 
 ---------------------
