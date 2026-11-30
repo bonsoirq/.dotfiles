@@ -34,7 +34,7 @@ local monitors = {
         output   = "eDP-1",
         mode     = "preferred",
         position = "auto",
-        scale    = "auto",
+        scale    = 1,
     },
 }
 
