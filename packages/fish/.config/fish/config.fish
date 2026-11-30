@@ -1,7 +1,6 @@
 if status is-interactive
     # Commands to run in interactive sessions can go here
-    source ~/.dotfiles/shell/aliases.bash
-    test -f ~/.dotfiles/shell/secrets.bash; and source ~/.dotfiles/shell/secrets.bash
+    source ~/.dotfiles/shell/aliases.sh
     source ~/.dotfiles/shell/exports.fish
 
     set -l platform_specific_config ~/.dotfiles/shell/exports-$(uname).fish

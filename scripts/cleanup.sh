@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 # Remove leftovers of dropped dotfiles packages/tooling. Safe to rerun.
 # Usage: scripts/cleanup.sh [--apply]   (default: dry run, only prints)
 set -eu

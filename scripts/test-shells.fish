@@ -1,7 +1,7 @@
 #!/usr/bin/env fish
 # Cross-shell config tests: env vars, aliases, PATH precedence, reload.
 # Requires bash, zsh, fish, mise. Fish cases need -i or config.fish is skipped.
-# Usage: fish scripts/test.shell.sh ; exit code nonzero on any failure.
+# Usage: fish scripts/test-shells.fish ; exit code nonzero on any failure.
 
 set -g failures 0
 
@@ -23,7 +23,7 @@ for shell in bash zsh fish
     # env vars come from mise global [env], so this also proves mise activate works
     assert_contains "$shell env vars" '^nvim chromium' (probe $shell 'echo "$EDITOR $BROWSER"')
 
-    # shared aliases.bash must stay in the bash∩fish subset
+    # shared aliases.sh must stay in the bash∩fish subset
     set -l alias_probe
     if test $shell = fish
         set alias_probe (probe $shell 'type ll')

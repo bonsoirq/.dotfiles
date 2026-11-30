@@ -20,7 +20,7 @@ Requires `stow`.
 Stows common packages, plus `hyprland`/`opencode-sandbox` on Linux and `skhd` on macOS.
 New tool: add `packages/<tool>/` and list it in `setup.sh`.
 
-Secrets files (`shell/secrets.bash`, `~/.config/opencode-sandbox/secrets`) are gitignored — create them locally.
+opencode-sandbox secrets (`~/.config/opencode-sandbox/secrets`) are gitignored — create them locally.
 
 ## Dev dependencies
 
@@ -28,9 +28,9 @@ Secrets files (`shell/secrets.bash`, `~/.config/opencode-sandbox/secrets`) are g
 
 ## Formatting & tests
 
-- `scripts/format.sh` — shfmt (sh/bash/zsh) + StyLua (Lua), POSIX sh
+- `scripts/format.sh` — shfmt (sh/bash/zsh) + StyLua (Lua), bash
 - `scripts/cleanup.sh [--apply]` — remove dangling symlinks of dropped packages + obsolete files (dry run by default); run after pulling a package removal
-- `fish scripts/test.shell.fish` — cross-shell env/alias/PATH checks (needs bash, zsh, fish, mise)
+- `fish scripts/test-shells.fish` — cross-shell env/alias/PATH checks (needs bash, zsh, fish, mise)
 
 ## Package manager dumps
 

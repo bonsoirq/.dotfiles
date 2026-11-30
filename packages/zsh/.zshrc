@@ -1,6 +1,6 @@
-source ~/.dotfiles/shell/exports.bash
-source ~/.dotfiles/shell/exports-$(uname).bash
-source ~/.dotfiles/shell/aliases.bash
+source ~/.dotfiles/shell/exports.sh
+source ~/.dotfiles/shell/exports-$(uname).sh
+source ~/.dotfiles/shell/aliases.sh
 source ~/.dotfiles/shell/defaults.zsh
 source ~/.dotfiles/shell/prompt.zsh
 

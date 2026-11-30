@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 # Format shell (shfmt) and Lua (stylua). Tools come from `mise install`.
 set -eu
 cd "$(dirname "$0")/.."
