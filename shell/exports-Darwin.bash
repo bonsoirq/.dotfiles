@@ -15,7 +15,7 @@ eval "$(pyenv init --path)"
 # the following to ~/.zshrc:
 
 eval "$(pyenv init -)"
-append_path "$HOME/.local/bin"
+prepend_path "$HOME/.local/bin"
 
 # user-compiled binaries
 append_path "$HOME/bin"

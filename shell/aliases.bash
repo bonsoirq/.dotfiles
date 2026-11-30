@@ -1,3 +1,5 @@
+# bash∩fish compatible subset — sourced by config.fish too, no bash-only syntax
+# no alias may collide with a bash/zsh keyword (if, fi, done, ...) — breaks sourced scripts
 alias '....'='cd ../../..'
 alias '...'='cd ../..'
 alias dct='docker container'
@@ -6,8 +8,8 @@ alias dctla='docker container ls -a'
 alias di='docker image'
 alias dil='docker image ls'
 alias dila='docker image ls -a'
-alias fi='flatpak install'
-alias fu='flatpak update'
+alias fli='flatpak install'
+alias flu='flatpak update'
 alias gaa='git add --all'
 alias gb='git branch'
 alias gc='git commit'

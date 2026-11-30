@@ -1,5 +1,4 @@
-export BROWSER=chromium
-export EDITOR=nvim
+# EDITOR/BROWSER live in mise global config [env] (~/.config/mise/config.toml)
 
 append_path() {
 	case ":$PATH:" in

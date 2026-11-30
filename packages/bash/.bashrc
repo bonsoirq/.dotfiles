@@ -11,3 +11,5 @@ source ~/.dotfiles/shell/aliases.bash
 
 alias reload='source ~/.bashrc'
 PS1='[\u@\h \W]\$ '
+
+eval "$(mise activate bash)"

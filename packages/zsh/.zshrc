@@ -1,8 +1,8 @@
+source ~/.dotfiles/shell/exports.bash
+source ~/.dotfiles/shell/exports-$(uname).bash
 source ~/.dotfiles/shell/aliases.bash
 source ~/.dotfiles/shell/defaults.zsh
 source ~/.dotfiles/shell/prompt.zsh
-source ~/.dotfiles/shell/exports.bash
-source ~/.dotfiles/shell/exports-$(uname).bash
 
 alias reload='source ~/.zshrc'
 

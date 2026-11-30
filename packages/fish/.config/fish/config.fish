@@ -4,4 +4,6 @@ if status is-interactive
     source ~/.dotfiles/shell/exports.fish
 
     alias reload='source ~/.config/fish/config.fish'
+
+    mise activate fish | source
 end

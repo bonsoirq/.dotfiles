@@ -1,6 +1,3 @@
-set --export BROWSER chromium
-set --export EDITOR nvim
+# EDITOR/BROWSER live in mise global config [env] (~/.config/mise/config.toml)
 
 fish_add_path --prepend ~/.local/bin
-
-mise activate fish | source
