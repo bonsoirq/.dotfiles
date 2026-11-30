@@ -6,3 +6,4 @@ shell/secrets*
 **/opencode-sandbox/secrets
 **/bin/mise
 *.bak
+**/cava/themes/noctalia
