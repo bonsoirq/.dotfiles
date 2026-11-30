@@ -7,8 +7,8 @@ TEMPLATE="$HOME/.config/opencode-sandbox/templates/default"
 TARGET="$PROJECT_DIR/.opencode-sandbox"
 
 if [[ -e "$TARGET" ]]; then
-    echo "Sandbox already exists: $TARGET"
-    exit 1
+	echo "Sandbox already exists: $TARGET"
+	exit 1
 fi
 
 mkdir -p "$TARGET"
@@ -23,8 +23,8 @@ mkdir -p "$SECRETS_DIR"
 chmod 700 "$SECRETS_DIR"
 
 if [[ ! -f "$SECRETS_DIR/$PROJECT_ID.env" ]]; then
-    touch "$SECRETS_DIR/$PROJECT_ID.env"
-    chmod 600 "$SECRETS_DIR/$PROJECT_ID.env"
+	touch "$SECRETS_DIR/$PROJECT_ID.env"
+	chmod 600 "$SECRETS_DIR/$PROJECT_ID.env"
 fi
 
 echo "OpenCode sandbox initialized in $PROJECT_DIR"

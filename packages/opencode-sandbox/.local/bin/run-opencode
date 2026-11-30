@@ -4,7 +4,7 @@ set -Eeuo pipefail
 PROJECT_DIR="${1:-$PWD}"
 
 if [[ -n "${1:-}" ]]; then
-    shift
+	shift
 fi
 
 PROJECT_DIR="$(realpath "$PROJECT_DIR")"
@@ -12,15 +12,15 @@ SANDBOX_DIR="$PROJECT_DIR/.opencode-sandbox"
 CONTAINERFILE="$SANDBOX_DIR/Containerfile"
 
 if [[ ! -f "$CONTAINERFILE" ]]; then
-    echo "No project sandbox found: $CONTAINERFILE"
-    echo "Run the sandbox initialization command first."
-    exit 1
+	echo "No project sandbox found: $CONTAINERFILE"
+	echo "Run the sandbox initialization command first."
+	exit 1
 fi
 
 # Rootless Podman only.
 if [[ "$(podman info --format '{{.Host.Security.Rootless}}')" != "true" ]]; then
-    echo "Error: Podman must run rootless."
-    exit 1
+	echo "Error: Podman must run rootless."
+	exit 1
 fi
 
 # Generate a stable project-specific image identifier.
@@ -31,12 +31,12 @@ IMAGE="localhost/opencode-sandbox-${PROJECT_ID}:${SPEC_HASH}"
 
 # Build only when this exact image doesn't exist.
 if ! podman image exists "$IMAGE"; then
-    echo "Building sandbox image for $(basename "$PROJECT_DIR")..."
+	echo "Building sandbox image for $(basename "$PROJECT_DIR")..."
 
-    podman build \
-        --tag "$IMAGE" \
-        --file "$CONTAINERFILE" \
-        "$SANDBOX_DIR"
+	podman build \
+		--tag "$IMAGE" \
+		--file "$CONTAINERFILE" \
+		"$SANDBOX_DIR"
 fi
 
 # Stable project identifier
@@ -54,31 +54,31 @@ SECRETS_FILE="$HOME/.config/opencode-sandbox/secrets/$PROJECT_ID.env"
 ENV_ARGS=()
 
 if [[ -f "$SECRETS_FILE" ]]; then
-    ENV_ARGS+=(--env-file "$SECRETS_FILE")
+	ENV_ARGS+=(--env-file "$SECRETS_FILE")
 fi
 
 # Optional network isolation.
 NETWORK_ARGS=()
 if [[ "${OPENCODE_NETWORK:-}" == "none" ]]; then
-    NETWORK_ARGS+=(--network=none)
+	NETWORK_ARGS+=(--network=none)
 fi
 
 PORT_ARGS=()
 
 if [[ -f "$SANDBOX_DIR/ports" ]]; then
-    while IFS= read -r port || [[ -n "$port" ]]; do
-        [[ -z "$port" || "$port" == \#* ]] && continue
-        PORT_ARGS+=(-p "127.0.0.1:$port")
-    done < "$SANDBOX_DIR/ports"
+	while IFS= read -r port || [[ -n "$port" ]]; do
+		[[ -z "$port" || "$port" == \#* ]] && continue
+		PORT_ARGS+=(-p "127.0.0.1:$port")
+	done <"$SANDBOX_DIR/ports"
 fi
 
 CONFIG_ARGS=()
 
 if [[ -f "$HOME/.gitconfig" ]]; then
-    CONFIG_ARGS+=(
-        --volume "$HOME/.gitconfig:/run/host-gitconfig:ro"
-        --env GIT_CONFIG_GLOBAL=/run/host-gitconfig
-    )
+	CONFIG_ARGS+=(
+		--volume "$HOME/.gitconfig:/run/host-gitconfig:ro"
+		--env GIT_CONFIG_GLOBAL=/run/host-gitconfig
+	)
 fi
 
 echo "Starting OpenCode sandbox"
@@ -88,20 +88,20 @@ echo "Image: $IMAGE"
 echo "Network: ${OPENCODE_NETWORK:-default}"
 
 exec podman run --rm -it \
-    --userns=keep-id:uid=1000,gid=1000 \
-    --user 1000:1000 \
-    --cap-drop=ALL \
-    --security-opt=no-new-privileges \
-    --pids-limit=512 \
-    --read-only \
-    --tmpfs /tmp:rw,nosuid,nodev,size=1g \
-    "${NETWORK_ARGS[@]}" \
-    "${ENV_ARGS[@]}" \
-    "${PORT_ARGS[@]}" \
-    "${CONFIG_ARGS[@]}" \
-    --env HOME=/home/opencode \
-    --env TERM="${TERM:-xterm-256color}" \
-    --volume "$PROJECT_DIR:/workspace:rw" \
-    --volume "$SANDBOX_HOME:/home/opencode:rw" \
-    --workdir /workspace \
-    "$IMAGE" "$@"
+	--userns=keep-id:uid=1000,gid=1000 \
+	--user 1000:1000 \
+	--cap-drop=ALL \
+	--security-opt=no-new-privileges \
+	--pids-limit=512 \
+	--read-only \
+	--tmpfs /tmp:rw,nosuid,nodev,size=1g \
+	"${NETWORK_ARGS[@]}" \
+	"${ENV_ARGS[@]}" \
+	"${PORT_ARGS[@]}" \
+	"${CONFIG_ARGS[@]}" \
+	--env HOME=/home/opencode \
+	--env TERM="${TERM:-xterm-256color}" \
+	--volume "$PROJECT_DIR:/workspace:rw" \
+	--volume "$SANDBOX_HOME:/home/opencode:rw" \
+	--workdir /workspace \
+	"$IMAGE" "$@"
