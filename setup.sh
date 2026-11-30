@@ -13,10 +13,10 @@ cd ~/.dotfiles/packages
 echo "Setting stow directory to $PWD"
 
 # Link rc files
-stow -t ~ {alacritty,cava,fish,vifm,neovim,bash,git,zsh,nvm,vim,kitty,mise}
+stow -t ~ {alacritty,cava,fish,neovim,bash,git,zsh,vim,kitty,mise}
 
 if [ $(uname) = 'Linux' ]; then
-	stow -t ~ {x11,awesomewm,i3wm,opencode-sandbox,picom,polybar,pyenv,quickshell,rofi,hyprland,hyprlock,waybar,bin-Linux}
+	stow -t ~ {opencode-sandbox,hyprland}
 fi
 
 if [ $(uname) = 'Darwin' ]; then

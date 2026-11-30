@@ -1,5 +1,4 @@
 .config/cava/shaders/
-.config/vifm/vifminfo.json
 .venv
 .vim
 .vscode
@@ -11,5 +10,4 @@ zsh/secrets
 .mypy_cache
 **/cava/shaders
 **/opencode-sandbox/secrets
-**/.local/bin/mise
 *.bak
