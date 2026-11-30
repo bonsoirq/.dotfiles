@@ -3,3 +3,25 @@
 	email = 13832590+bonsoirq@users.noreply.github.com
 [init]
 	defaultBranch = main
+[pull]
+	# rebase local commits onto upstream instead of creating merge commits
+	rebase = true
+[push]
+	# first push of a new branch sets upstream automatically (no -u needed)
+	autoSetupRemote = true
+	# push annotated tags reachable from pushed commits
+	followTags = true
+[fetch]
+	# drop local refs to branches/tags deleted on the remote
+	prune = true
+	pruneTags = true
+[rebase]
+	# stash dirty worktree before rebase, restore after
+	autoStash = true
+	# apply fixup!/squash! commits automatically in interactive rebase
+	autoSquash = true
+	# move stacked branch refs along with the rebased commits
+	updateRefs = true
+[rerere]
+	# remember conflict resolutions and reuse them
+	enabled = true
